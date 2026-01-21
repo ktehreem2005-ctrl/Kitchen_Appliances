@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kitchen World - Appliances</title>
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<style>
+body{background:#f3ecec;color:#000;}
+
+/* ================= NAVBAR ================= */
+.navbar{background:#000 !important}
+.navbar .nav-link,
+.navbar .navbar-brand,
+.nav-icon{color:#fff !important}
+.navbar .nav-link:hover,
+.nav-icon:hover{color:red !important}
+
+/* ================= SIDE PANELS ================= */
+.side-panel{
+position:fixed;top:0;right:-320px;width:300px;height:100%;
+background:#111;color:#fff;padding:20px;transition:.3s;
+z-index:9999;overflow-y:auto}
+.side-panel.active{right:0}
+.close-panel{
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+
+/* ================= PRODUCT CARD ================= */
+.product-card{border:1px solid #ddd;position:relative;overflow:hidden;}
+.product-card img{
+width:100%;
+height: 300px;
+object-fit:contain;
+padding:10px;
+}
+.product-card:hover{box-shadow:0 0 15px rgba(255,0,0,.5)}
+/* Styling the Product Title (h5) */
+.product-card .card-body h5{
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #333; /* Dark gray for a professional look */
+    margin-bottom: 8px;
+    text-transform: uppercase; /* Optional: gives a branded feel */
+    letter-spacing: 0.5px;
+}
+/* Styling the Price (p) */
+.product-card .card-body p {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #e63946; /* A nice red to match your 'btn-red' theme */
+    margin-bottom: 0; /* Removes extra space at the bottom */
+}
+/* ================= OVERLAY ================= */
+.overlay{
+position:absolute;top:0;left:0;width:100%;height:100%;
+background:rgba(0,0,0,.7);
+display:flex;justify-content:center;align-items:center;
+gap:10px;opacity:0;transition:.3s}
+.product-card:hover .overlay{opacity:1}
+
+/* Buttons */
+.btn-red{background:red;color:#fff;border:none}
+.btn-red:hover{background:darkred}
+.btn-light{background:#fff;color:#000;border:none}
+.btn-light:hover{background:#ccc;color:#000}
+/* ================= HEADER SECTION ================= */
+.page-header{
+    background:#000 url('websitebg.png') center/cover no-repeat;
+    color:#fff; text-align:center; padding:120px 20px; border-bottom:4px solid red;
+}
+.page-header h1{
+    font-size:3rem; font-weight:800; letter-spacing:2px; text-transform:uppercase;
+    text-shadow:0 4px 10px rgba(0,0,0,.3);
+    color:rgb(10, 10, 10);
+}
+.page-header p{
+    font-size:1.2rem; color:#0e0d0d; margin-top:10px;
+}
+
+
+/* ================= FOOTER ================= */
+/* .footer{background:#000;color:#fff;text-align:center;padding:15px;margin-top:30px} */
+/* ===== FOOTER FINAL COLOR SETUP ===== */
+
+/* Footer background */
+.footer-content,
+.footer-main,
+.footer-bottom{
+  background:#000 !important;
+  color:#fff !important;
+}
+
+/* Headings + heading icons RED */
+.footer-content h5,
+.footer-content h4,
+.footer-heading,
+.footer-heading i{
+  color:#dc3545 !important;
+}
+
+/* Normal text WHITE */
+.footer-content p,
+.footer-content li,
+.footer-content small{
+  color:#fff !important;
+}
+
+/* Normal icons WHITE */
+.footer-content i{
+  color:#fff !important;
+}
+
+/* Heading icons stay RED even on hover */
+.footer-heading i:hover{
+  color:#dc3545 !important;
+}
+
+/* Normal icons hover → RED */
+.footer-content p i:hover,
+.footer-content li i:hover,
+.footer-social a:hover i{
+  color:#dc3545 !important;
+}
+/* Subscribe Bar */
+.subscribe-bar {
+  background:#fff;
+  padding:50px 10px ;
+  text-align:center;
+}
+.btn-danger {
+  background-color:red;
+  border:none;
+}
+</style>
+</head>
+
+<body>
+<!-- ================= HEADER ================= -->
+<section class="page-header">
+  <h1>Appliances</h1>
+  <p>Premium kitchen appliances for your home</p>
+</section>
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-black fixed-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold fs-4" href="#">Kitchen <span class="text-danger">World</span></a>
+
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#kwNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="kwNav">
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-house-door-fill"></i>Home</a></li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown"><i class="bi bi-bag-fill"></i>Products</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="product1.html">Appliances</a></li>
+    <li><a class="dropdown-item" href="product2.html">Storage</a></li>
+    <li><a class="dropdown-item" href="product3.html">Cookware</a></li>
+    <li><a class="dropdown-item" href="product4.html">Dineware</a></li>
+    <li><a class="dropdown-item" href="product5.html">Knives</a></li>
+    <li><a class="dropdown-item" href="product6.html">Bakeware</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item"><a class="nav-link" href="about.html"><i class="bi bi-info-circle-fill"></i>About</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html"><i class="bi bi-bag-fill"></i>Contact</a></li>
+      </ul>
+
+      <div class="d-flex gap-3 align-items-center">
+        <i class="bi bi-search nav-icon" id="openSearch" style="font-size:1.3rem;"></i>
+        <i class="bi bi-cart nav-icon" id="openCart" style="font-size:1.3rem;"></i>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= SEARCH PANEL ================= -->
+<div id="searchPanel" class="side-panel">
+<button class="btn btn-sm btn-danger close-panel">X</button>
+<h5>Search Product</h5>
+<input type="text" id="searchInput" class="form-control mb-2" placeholder="Search...">
+<button class="btn btn-light w-100 mb-2" id="searchClear">Clear</button>
+</div>
+
+<!-- ================= CART PANEL ================= -->
+<div id="cartPanel" class="side-panel">
+  <button class="btn btn-sm btn-danger close-panel">X</button>
+  <h5>Your Cart</h5>
+  
+  <ul id="cartItems" class="list-unstyled"></ul>
+  <hr>
+  <h6 id="cartTotal">Total: Rs 0</h6>
+  
+  <!-- CHECKOUT AREA -->
+  <div id="checkoutArea">
+  <button class="btn btn-success w-100 mt-2" id="checkoutBtn">Checkout</button>
+  </div>
+  
+  <p id="checkoutMsg" class="mt-2 fw-bold"></p>
+  </div>
+
+<!-- ================= PRODUCTS ================= -->
+<div class="container mt-5 pt-5">
+<div class="row" id="productList">
+
+<div class="col-md-4 mb-4 product" data-name="air fryer">
+<div class="card product-card">
+<img src="air fryer.webp">
+<div class="card-body text-center">
+<h5>Air Fryer</h5>
+<p>Rs. 25000</p>
+</div>
+<div class="overlay">
+  <a href="preview_fryer.html" class="btn btn-light">Preview</a>
+<button class="btn btn-red" onclick="addToCart('Air Fryer',25000)">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<div class="col-md-4 mb-4 product" data-name="blender">
+<div class="card product-card">
+<img src="blender.webp">
+<div class="card-body text-center">
+<h5>Blender</h5>
+<p>Rs. 15000</p>
+</div>
+<div class="overlay">
+  <a href="preview_blender.html" class="btn btn-light">Preview</a>
+<button class="btn btn-red" onclick="addToCart('Blender',15000)">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<div class="col-md-4 mb-4 product" data-name="bread maker">
+<div class="card product-card">
+<img src="bread maker.jpg">
+<div class="card-body text-center">
+<h5>Bread Maker</h5>
+<p>Rs. 12000</p>
+</div>
+<div class="overlay">
+  <a href="preview_breadmaker.html" class="btn btn-light">Preview</a>
+<button class="btn btn-red" onclick="addToCart('Bread Maker',12000)">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<div class="col-md-4 mb-4 product" data-name="chopper">
+  <div class="card product-card">
+  <img src="chopper.webp">
+  <div class="card-body text-center">
+  <h5>Chopper</h5>
+  <p>Rs. 15000</p>
+  </div>
+  <div class="overlay">
+    <a href="preview_chopper.html" class="btn btn-light">Preview</a>
+  <button class="btn btn-red" onclick="addToCart('Chopper',15000)">Add to Cart</button>
+  </div>
+  </div>
+  </div>
+
+  <div class="col-md-4 mb-4 product" data-name="cofee maker">
+    <div class="card product-card">
+    <img src="COFFEE MAKER.avif">
+    <div class="card-body text-center">
+    <h5>COFFEE MAKER</h5>
+    <p>Rs. 15000</p>
+    </div>
+    <div class="overlay">
+      <a href="preview_coffeemaker.html" class="btn btn-light">Preview</a>
+    <button class="btn btn-red" onclick="addToCart('COFFEE MAKER',20000)">Add to Cart</button>
+    </div>
+    </div>
+    </div>
+
+    <div class="col-md-4 mb-4 product" data-name="kettle">
+      <div class="card product-card">
+      <img src="kettle.webp">
+      <div class="card-body text-center">
+      <h5>KETTLE</h5>
+      <p>Rs. 10000</p>
+      </div>
+      <div class="overlay">
+        <a href="preview_kettle.html" class="btn btn-light">Preview</a>
+      <button class="btn btn-red" onclick="addToCart('kettle',10000)">Add to Cart</button>
+      </div>
+      </div>
+      </div>
+      
+      <div class="col-md-4 mb-4 product" data-name="popcorn maker">
+        <div class="card product-card">
+        <img src="popcorn maker.webp">
+        <div class="card-body text-center">
+        <h5>POPCORN MAKER</h5>
+        <p>Rs. 12000</p>
+        </div>
+        <div class="overlay">
+          <a href="preview_popcornmaker.html" class="btn btn-light">Preview</a>
+        <button class="btn btn-red" onclick="addToCart('popcorn maker',12000)">Add to Cart</button>
+        </div>
+        </div>
+        </div> 
+        
+        <div class="col-md-4 mb-4 product" data-name="roti maker">
+          <div class="card product-card">
+          <img src="ROTI MAKER 2.webp">
+          <div class="card-body text-center">
+          <h5>ROTI MAKER</h5>
+          <p>Rs. 16000</p>
+          </div>
+          <div class="overlay">
+            <a href="preview_rotimaker.html" class="btn btn-light">Preview</a>
+          <button class="btn btn-red" onclick="addToCart('roti maker',16000)">Add to Cart</button>
+          </div>
+          </div>
+          </div> 
+
+          <div class="col-md-4 mb-4 product" data-name="sandwich maker">
+            <div class="card product-card">
+            <img src="sandwich maker.webp">
+            <div class="card-body text-center">
+            <h5>SANDIWICH MAKER</h5>
+            <p>Rs. 17000</p>
+            </div>
+            <div class="overlay">
+              <a href="preview_sandwichmaker.html" class="btn btn-light">Preview</a>
+            <button class="btn btn-red" onclick="addToCart('sandwich maker',17000)">Add to Cart</button>
+            </div>
+            </div>
+            </div>                   
+</div>
+</div>
+
+<!-- FOOTER -->
+<section class="subscribe-bar">
+  <h4 style="text-align: center;"><b>Subscribe for Updates</b></h4>
+  <form id="subForm" class="d-flex justify-content-center gap-2 mt-2">
+    <input type="email" class="form-control w-25" id="subEmail" placeholder="Enter email">
+    <button class="btn btn-danger">Subscribe</button>
+  </form>
+  <small id="subMsg"></small>
+</section>
+
+<div class="footer-content">
+  <div class="container">
+    <div class="row g-4">
+      
+      <div class="col-md-4">
+        <h5 class="footer-heading"><i class="bi bi-geo-alt-fill"></i> Address</h5>
+        <p>Shop #12, Food Street, Clifton</p>
+        <p>Sindh, Pakistan</p>
+        <p><i class="bi bi-clock-fill"></i> Mon–Sat: 10:00–20:00</p>
+      </div>
+
+      <div class="col-md-4">
+        <h5 class="footer-heading"><i class="bi bi-telephone-fill"></i> Contact</h5>
+        <p><i class="bi bi-phone-fill"></i> +92 300 1234567</p>
+        <p><i class="bi bi-envelope-fill"></i> support@kitchenmart.pk</p>
+      </div>
+
+      <div class="col-md-4">
+        <h5 class="footer-heading"><i class="bi bi-info-circle-fill"></i> More</h5>
+        <ul class="list-unstyled small">
+          <li><i class="bi bi-truck"></i> Free delivery over PKR 2,000</li>
+          <li><i class="bi bi-shield-check"></i> Secure payments</li>
+          <li><i class="bi bi-arrow-repeat"></i> 7-day returns</li>
+        </ul>
+
+        <div class="footer-social mt-3">
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-instagram"></i></a>
+          <a href="#"><i class="bi bi-twitter"></i></a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom text-center">
+      © 2026 KitchenMart. All rights reserved.
+    </div>
+  </div>
+</div>
+
+</footer>
+
+
+<!-- ================= JS ================= -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+let cart=[];
+  
+  /* ADD TO CART */
+  function addToCart(name,price){
+    let item=cart.find(p=>p.name===name);
+    item ? item.qty++ : cart.push({name,price,qty:1});
+    updateCart();
+    $("#cartPanel").addClass("active");
+  }
+  
+  /* UPDATE CART */
+  function updateCart(){
+    let html="", total=0;
+    cart.forEach(i=>{
+      let sub=i.price*i.qty;
+      total+=sub;
+      html+=`<li>${i.name} x ${i.qty} = Rs ${sub}</li>`;
+    });
+    $("#cartItems").html(html);
+    $("#cartTotal").text("Total: Rs "+total);
+  }
+  
+  /* RESET CHECKOUT */
+  function resetCheckout(){
+    $("#checkoutArea").html(`
+      <button class="btn btn-success w-100 mt-2" id="checkoutBtn">Checkout</button>
+    `);
+    $("#checkoutMsg").text('');
+  }
+  
+  /* SIMPLE EMAIL VALIDATION */
+  function validEmail(email){
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  }
+  
+  /* PANELS */
+  $("#openSearch").click(()=>$("#searchPanel").toggleClass("active"));
+  $("#openCart").click(()=>$("#cartPanel").toggleClass("active"));
+  
+  $(".close-panel").click(function(){
+    $(this).closest(".side-panel").removeClass("active");
+    resetCheckout();
+  });
+  
+  /* SEARCH */
+  $("#searchInput").on("keyup",function(){
+    let v=$(this).val().toLowerCase();
+    $(".product").each(function(){
+      $(this).toggle($(this).data("name").includes(v));
+    });
+  });
+  $("#searchClear").click(()=>{
+    $("#searchInput").val('');
+    $(".product").show();
+  });
+  
+  /* CHECKOUT */
+  $(document).on("click","#checkoutBtn",function(){
+    if(!cart.length){
+      $("#checkoutMsg").text("Cart is empty!")
+      .removeClass("text-success").addClass("text-danger");
+      return;
+    }
+  
+    $("#checkoutArea").html(`
+      <button class="btn btn-warning w-100 mb-2" id="cashPay">Pay by Cash</button>
+      <button class="btn btn-info w-100" id="bankPay">Bank Transfer</button>
+    `);
+  });
+  
+  /* CASH */
+  $(document).on("click","#cashPay",function(){
+    $("#checkoutArea").html(`
+      <input id="cName" class="form-control mb-2" placeholder="Name">
+      <input id="cEmail" class="form-control mb-2" placeholder="Email">
+      <input id="cLocation" class="form-control mb-2" placeholder="Location">
+      <textarea id="cAddress" class="form-control mb-2" placeholder="Address"></textarea>
+      <button class="btn btn-success w-100" id="placeCashOrder">Place Order</button>
+    `);
+  });
+  
+  /* BANK */
+  $(document).on("click","#bankPay",function(){
+    $("#checkoutArea").html(`
+      <input id="bName" class="form-control mb-2" placeholder="Name">
+      <input id="bEmail" class="form-control mb-2" placeholder="Email">
+      <input id="bAccount" class="form-control mb-2" placeholder="Account / Transaction Details">
+      <button class="btn btn-success w-100" id="placeBankOrder">Confirm</button>
+    `);
+  });
+  
+  /* PLACE CASH ORDER */
+  $(document).on("click","#placeCashOrder",function(){
+    let c={
+      name:$("#cName").val().trim(),
+      email:$("#cEmail").val().trim(),
+      location:$("#cLocation").val().trim(),
+      address:$("#cAddress").val().trim()
+    };
+  
+    if(!c.name || !c.email || !c.location || !c.address){
+      $("#checkoutMsg").text("Please fill all fields!")
+      .removeClass("text-success").addClass("text-danger");
+      return;
+    }
+  
+    if(!validEmail(c.email)){
+      $("#checkoutMsg").text("Please enter valid email!")
+      .removeClass("text-success").addClass("text-danger");
+      return;
+    }
+  
+    saveOrder("Cash on Delivery",c);
+  });
+  
+  /* PLACE BANK ORDER */
+  $(document).on("click","#placeBankOrder",function(){
+    let c={
+      name:$("#bName").val().trim(),
+      email:$("#bEmail").val().trim(),
+      account:$("#bAccount").val().trim()
+    };
+  
+    if(!c.name || !c.email || !c.account){
+      $("#checkoutMsg").text("Please fill all fields!")
+      .removeClass("text-success").addClass("text-danger");
+      return;
+    }
+  
+    if(!validEmail(c.email)){
+      $("#checkoutMsg").text("Please enter valid email!")
+      .removeClass("text-success").addClass("text-danger");
+      return;
+    }
+  
+    saveOrder("Bank Transfer",c);
+  });
+  
+  /* SAVE ORDER + AUTO REFRESH PANEL */
+  function saveOrder(method,customer){
+    let orders = JSON.parse(localStorage.getItem("orders")) || [];
+  
+    orders.push({
+      items: [...cart],
+      total: $("#cartTotal").text(),
+      payment: method,
+      customer: customer,
+      date: new Date().toLocaleString()
+    });
+  
+    localStorage.setItem("orders", JSON.stringify(orders));
+  
+    $("#checkoutMsg").text("Order placed successfully!")
+    .removeClass("text-danger").addClass("text-success");
+  
+    /* AFTER SUCCESS → RESET CART & PANEL */
+    setTimeout(()=>{
+      cart=[];
+      updateCart();
+      resetCheckout();
+    },1500);
+  }
+</script>
+
+</body>
+</html>

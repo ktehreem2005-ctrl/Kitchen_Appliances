@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Kitchen World - Preview</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+body { padding-top: 70px; font-family: Arial, sans-serif; }
+
+/* Navbar hover */
+.navbar-nav .nav-link, .nav-icon {
+  color: #fff; cursor: pointer; transition: 0.3s;
+}
+.navbar-nav .nav-link:hover,
+.dropdown-item:hover,
+.nav-icon:hover { color: red !important; }
+
+/* Side Panels */
+.side-panel {
+  position: fixed;
+  top:0; right:-320px;
+  width:300px; height:100%;
+  background:#111; color:#fff;
+  padding:20px;
+  transition:0.3s;
+  z-index:9999;
+  overflow-y:auto;
+}
+.side-panel.active { right:0; }
+.close-panel { float:right; }
+
+/* Subscribe Bar */
+.subscribe-bar {
+  background:#fff;
+  padding:30px 10px;
+  text-align:center;
+}
+.btn-danger {
+  background-color:red;
+  border:none;
+}
+/* ===== FOOTER FINAL COLOR SETUP ===== */
+
+/* Footer background */
+.footer-content,
+.footer-main,
+.footer-bottom{
+  background:#000 !important;
+  color:#fff !important;
+}
+
+/* Headings + heading icons RED */
+.footer-content h5,
+.footer-content h4,
+.footer-heading,
+.footer-heading i{
+  color:#dc3545 !important;
+}
+
+/* Normal text WHITE */
+.footer-content p,
+.footer-content li,
+.footer-content small{
+  color:#fff !important;
+}
+
+/* Normal icons WHITE */
+.footer-content i{
+  color:#fff !important;
+}
+
+/* Heading icons stay RED even on hover */
+.footer-heading i:hover{
+  color:#dc3545 !important;
+}
+
+/* Normal icons hover → RED */
+.footer-content p i:hover,
+.footer-content li i:hover,
+.footer-social a:hover i{
+  color:#dc3545 !important;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-black fixed-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold fs-4" href="#">Kitchen <span class="text-danger">World</span></a>
+
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#kwNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="kwNav">
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-house-door-fill"></i>Home</a></li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown"><i class="bi bi-bag-fill"></i>Products</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="product1.html">Appliances</a></li>
+    <li><a class="dropdown-item" href="product2.html">Storage</a></li>
+    <li><a class="dropdown-item" href="product3.html">Cookware</a></li>
+    <li><a class="dropdown-item" href="product4.html">Dineware</a></li>
+    <li><a class="dropdown-item" href="product5.html">Knives</a></li>
+    <li><a class="dropdown-item" href="product6.html">Bakeware</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item"><a class="nav-link" href="about.html"><i class="bi bi-info-circle-fill"></i>About</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html"><i class="bi bi-bag-fill"></i>Contact</a></li>
+      </ul>
+
+      <div class="d-flex gap-3 align-items-center">
+        <i class="bi bi-search nav-icon" id="openSearch" style="font-size:1.3rem;"></i>
+        <i class="bi bi-cart nav-icon" id="openCart" style="font-size:1.3rem;"></i>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- SEARCH PANEL -->
+<div id="searchPanel" class="side-panel">
+  <button class="btn btn-sm btn-danger close-panel">X</button>
+  <h5>Search</h5>
+  <input type="text" id="searchInput" class="form-control mb-2" placeholder="Search product...">
+  <button class="btn btn-danger w-100" id="searchBtn">Search</button>
+</div>
+
+<!-- CART PANEL -->
+<div id="cartPanel" class="side-panel">
+  <button class="btn btn-sm btn-danger close-panel">X</button>
+  <h5>Your Cart</h5>
+
+  <ul id="cartItems" class="list-unstyled"></ul>
+  <hr>
+  <h6 id="cartTotal"></h6>
+
+  <button class="btn btn-success w-100 mt-2" onclick="checkout()">Checkout</button>
+  <p id="checkoutMsg" class="text-success mt-2 fw-bold"></p>
+</div>
+
+<!-- PRODUCT PREVIEW -->
+<div class="container my-5">
+  <div class="row align-items-center">
+
+    <div class="col-md-6 text-center">
+      <img id="prodImg" src="" class="img-fluid">
+    </div>
+
+    <div class="col-md-6">
+      <h2 id="prodName">Air Fryer</h2>
+      <h4 class="text-danger">Rs 8,500</h4>
+      <p id="prodDesc">  The Air Fryer is a modern kitchen appliance designed to cook food quickly.
+    </p></p>
+
+     <div class="d-flex align-items-center gap-2 my-2">
+        <button class="btn btn-dark" id="minus">-</button>
+        <span id="qty">1</span>
+        <button class="btn btn-dark" id="plus">+</button>
+      </div>
+
+      <button class="btn btn-danger mt-3" onclick="addToCart($('#prodName').text())">Add to Cart</button>
+
+      <button class="btn btn-outline-primary w-100 mt-2" onclick="downloadWord()">Download Description (MS Word)</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<section class="subscribe-bar">
+  <h4>Subscribe for Updates</h4>
+  <form id="subForm" class="d-flex justify-content-center gap-2 mt-2">
+    <input type="email" class="form-control w-25" id="subEmail" placeholder="Enter email">
+    <button class="btn btn-danger">Subscribe</button>
+  </form>
+  <small id="subMsg"></small>
+</section>
+
+<div class="footer-content">
+  <div class="container">
+    <div class="row g-4">
+      
+      <div class="col-md-4">
+        <h5 class="footer-heading"><i class="bi bi-geo-alt-fill"></i> Address</h5>
+        <p>Shop #12, Food Street, Clifton</p>
+        <p>Sindh, Pakistan</p>
+        <p><i class="bi bi-clock-fill"></i> Mon–Sat: 10:00–20:00</p>
+      </div>
+
+      <div class="col-md-4">
+        <h5 class="footer-heading"><i class="bi bi-telephone-fill"></i> Contact</h5>
+        <p><i class="bi bi-phone-fill"></i> +92 300 1234567</p>
+        <p><i class="bi bi-envelope-fill"></i> support@kitchenmart.pk</p>
+      </div>
+
+      <div class="col-md-4">
+        <h5 class="footer-heading"><i class="bi bi-info-circle-fill"></i> More</h5>
+        <ul class="list-unstyled small">
+          <li><i class="bi bi-truck"></i> Free delivery over PKR 2,000</li>
+          <li><i class="bi bi-shield-check"></i> Secure payments</li>
+          <li><i class="bi bi-arrow-repeat"></i> 7-day returns</li>
+        </ul>
+
+        <div class="footer-social mt-3">
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-instagram"></i></a>
+          <a href="#"><i class="bi bi-twitter"></i></a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom text-center">
+      © 2026 KitchenMart. All rights reserved.
+    </div>
+  </div>
+</div>
+
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+window.cart = [];
+let q = 1;
+
+/* ADD TO CART */
+function addToCart(productName){
+  let price = 8500;
+  let quantity = parseInt($("#qty").text());
+  let existing = window.cart.find(i => i.name === productName);
+  if(existing){ existing.qty += quantity; }
+  else{ window.cart.push({name:productName, price, qty:quantity}); }
+  updateCartUI();
+  $("#checkoutMsg").text("");
+  $("#cartPanel").addClass("active");
+  q = 1; $("#qty").text(1);
+}
+
+/* UPDATE CART */
+function updateCartUI(){
+  let html="", total=0;
+  window.cart.forEach(i=>{
+    let sub = i.price*i.qty;
+    total+=sub;
+    html+=`<li><b>${i.name}</b><br>Qty:${i.qty} | Rs ${sub}</li><hr>`;
+  });
+  $("#cartItems").html(html);
+  $("#cartTotal").text("Total: Rs "+total);
+}
+
+/* CHECKOUT CLICK */
+function checkout(){
+  if(cart.length === 0){
+    $("#checkoutMsg").removeClass("text-success")
+    .addClass("text-danger").text("❌ Cart is empty!");
+    return;
+  }
+
+  $("#checkoutMsg").removeClass("text-danger").html(`
+    <button class="btn btn-warning w-100 mb-2" onclick="cashForm()">Pay by Cash</button>
+    <button class="btn btn-info w-100" onclick="bankForm()">Bank Transfer</button>
+  `);
+}
+
+/* CASH FORM */
+function cashForm(){
+  $("#checkoutMsg").html(`
+    <input id="cName" class="form-control mb-2" placeholder="Name">
+    <input id="cEmail" class="form-control mb-2" placeholder="Email">
+    <input id="cLocation" class="form-control mb-2" placeholder="Location">
+    <textarea id="cAddress" class="form-control mb-2" placeholder="Address"></textarea>
+    <button class="btn btn-success w-100" onclick="placeCashOrder()">Place Order</button>
+  `);
+}
+
+/* BANK FORM */
+function bankForm(){
+  $("#checkoutMsg").html(`
+    <input id="bName" class="form-control mb-2" placeholder="Name">
+    <input id="bEmail" class="form-control mb-2" placeholder="Email">
+    <input id="bBank" class="form-control mb-2" placeholder="Bank Details">
+    <button class="btn btn-success w-100" onclick="placeBankOrder()">Place Order</button>
+  `);
+}
+
+/* EMAIL VALIDATION */
+function validEmail(email){
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+/* PLACE CASH ORDER */
+function placeCashOrder(){
+  let name = $("#cName").val().trim();
+  let email = $("#cEmail").val().trim();
+  let location = $("#cLocation").val().trim();
+  let address = $("#cAddress").val().trim();
+
+  if(!name || !email || !location || !address){
+    alert("Please fill all fields");
+    return;
+  }
+  if(!validEmail(email)){
+    alert("Invalid email");
+    return;
+  }
+
+  saveOrder("Cash on Delivery", {name,email,location,address});
+}
+
+/* PLACE BANK ORDER */
+function placeBankOrder(){
+  let name = $("#bName").val().trim();
+  let email = $("#bEmail").val().trim();
+  let bank = $("#bBank").val().trim();
+
+  if(!name || !email || !bank){
+    alert("Please fill all fields");
+    return;
+  }
+  if(!validEmail(email)){
+    alert("Invalid email");
+    return;
+  }
+
+  saveOrder("Bank Transfer", {name,email,bank});
+}
+
+/* SAVE ORDER TO LOCAL STORAGE */
+function saveOrder(paymentMethod, customer){
+  let orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+  orders.push({
+    items: cart,
+    total: $("#cartTotal").text(),
+    payment: paymentMethod,
+    customer: customer,
+    date: new Date().toLocaleString()
+  });
+
+  localStorage.setItem("orders", JSON.stringify(orders));
+
+  $("#checkoutMsg").html("✅ Order placed successfully!")
+  .removeClass("text-danger").addClass("text-success");
+
+  setTimeout(()=>{
+    cart = [];
+    updateCartUI();
+    $("#checkoutMsg").text("");
+    $("#cartPanel").removeClass("active");
+  }, 2000);
+}
+
+/* QTY */
+$("#plus").click(()=>{ q++; $("#qty").text(q); });
+$("#minus").click(()=>{ if(q>1){ q--; $("#qty").text(q); }});
+
+/* PANELS */
+$("#openSearch").click(()=>$("#searchPanel").toggleClass("active"));
+$("#openCart").click(()=>$("#cartPanel").toggleClass("active"));
+$(".close-panel").click(function(){
+  $(this).closest(".side-panel").removeClass("active");
+});
+
+/* SEARCH BUTTON CLICK */
+$("#searchBtn").click(function () {
+  let value = $("#searchInput").val().trim();
+  if (value !== "") {
+    window.location.href = "product.html?search=" + encodeURIComponent(value);
+  }
+});
+$("#searchInput").on("keypress",function(e){
+  if(e.which===13){
+    e.preventDefault();
+    let v=$(this).val().trim();
+    if(v!==""){
+      window.location.href="product.html?search="+encodeURIComponent(v);
+    }
+  }
+});
+function downloadWord() {
+  const content = `
+ PRODUCT OVERVIEW:
+
+The Air Fryer is a modern kitchen appliance designed to cook food quickly and evenly using rapid hot air circulation, delivering crispy results with little to no oil.
+
+FEATURES:
+
+• Rapid Air Circulation Technology – Even cooking with a crispy finish
+• Low-Oil / Oil-Free Cooking – Healthier alternative to deep frying
+• Adjustable Temperature Control – Precise cooking for different foods
+• Timer with Auto Shut-Off – Safe and convenient operation
+• Non-Stick, Easy-Clean Basket – Hassle-free maintenance
+
+USER MANUAL:
+
+1.Place the air fryer on a flat, heat-resistant surface.
+2.Plug in the appliance and preheat if required.
+3.Place food in the basket without overcrowding.
+4.Set the recommended temperature and cooking time.
+5.Shake or turn food halfway through cooking for even results.
+
+EXPERT TIPS:
+
+• Preheat the air fryer for better texture and even cooking.
+• Avoid overcrowding the basket to ensure proper air circulation.
+• Lightly coat food with oil for extra crispiness when needed.
+• Use air-fryer-safe accessories only.
+• Shake fries, nuggets, or vegetables halfway through cooking.
+
+AFTER USE & CLEANING:
+
+Allow the air fryer to cool completely before cleaning.
+Remove the basket and tray; wash with warm water and mild detergent.
+Use a soft sponge—avoid metal or abrasive scrubbers.
+Wipe the interior and exterior with a damp cloth.
+Ensure all parts are fully dry before reassembling and storing.
+
+Thank you for choosing our Air Fryer .
+`;
+
+  const blob = new Blob([content], {
+    type: "application/msword"
+  });
+
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = "Wood Indian Spice Jars_Manual_and_Expert_Tips.doc";
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+</script>
+
+</body>
+</html>
